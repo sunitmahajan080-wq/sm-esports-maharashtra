@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SM ESPORTS MAHARASHTRA</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    color:white;
+    background:radial-gradient(circle at top,#4d1d00,#090909 55%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:450px;
+    background:#101010;
+    border:1px solid #ff6500;
+    border-radius:25px;
+    padding:28px 22px;
+    box-shadow:0 0 40px rgba(255,90,0,.25);
+    text-align:center;
+}
+
+.logo{
+    width:80px;
+    height:80px;
+    margin:auto;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(145deg,#ff7b00,#b82b00);
+    font-size:30px;
+    font-weight:900;
+}
+
+.small-title{
+    color:#ff7000;
+    letter-spacing:3px;
+    font-size:12px;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+h1{
+    font-size:32px;
+    margin-top:10px;
+    line-height:1.05;
+}
+
+h1 span{
+    color:#ff6800;
+}
+
+.subtitle{
+    color:#999;
+    margin-top:8px;
+    font-size:14px;
+}
+
+.info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin:25px 0;
+}
+
+.info-box{
+    background:#181818;
+    padding:15px 8px;
+    border-radius:14px;
+    border:1px solid #292929;
+}
+
+.info-box b{
+    display:block;
+    font-size:13px;
+}
+
+.info-box small{
+    color:#999;
+    display:block;
+    margin-top:5px;
+}
+
+form{
+    text-align:left;
+}
+
+label{
+    display:block;
+    color:#bbb;
+    font-size:13px;
+    margin:14px 2px 7px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border-radius:12px;
+    border:1px solid #333;
+    background:#080808;
+    color:white;
+    font-size:15px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#ff6800;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:16px;
+    border:none;
+    border-radius:13px;
+    background:linear-gradient(90deg,#ff7900,#ff3d00);
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#message{
+    margin-top:15px;
+    min-height:20px;
+    font-size:13px;
+}
+
+.success{
+    color:#50e890;
+}
+
+.error{
+    color:#ff5555;
+}
+
+.footer{
+    color:#666;
+    font-size:10px;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">SM</div>
+
+    <div class="small-title">
+        FREE FIRE • ESPORTS
+    </div>
+
+    <h1>
+        SM ESPORTS<br>
+        <span>MAHARASHTRA</span>
+    </h1>
+
+    <div class="subtitle">
+        Official Tournament Registration
+    </div>
+
+    <div class="info">
+
+        <div class="info-box">
+            <b>📅 23/10/2026</b>
+            <small>Tournament Date</small>
+        </div>
+
+        <div class="info-box">
+            <b>⏰ 6 PM - 12 AM</b>
+            <small>Evening</small>
+        </div>
+
+        <div class="info-box">
+            <b>💰 ₹80</b>
+            <small>Per Team</small>
+        </div>
+
+        <div class="info-box">
+            <b>🏆 ESPORTS</b>
+            <small>Free Fire</small>
+        </div>
+
+    </div>
+
+    <form id="registrationForm">
+
+        <label>Player / Team Name</label>
+
+        <input
+            id="name"
+            type="text"
+            placeholder="Enter your name"
+            maxlength="40"
+            required
+        >
+
+        <label>Free Fire UID</label>
+
+        <input
+            id="uid"
+            type="text"
+            placeholder="Enter Free Fire UID"
+            maxlength="20"
+            required
+        >
+
+        <button type="submit">
+            REGISTER NOW ⚡
+        </button>
+
+    </form>
+
+    <div id="message"></div>
+
+    <div class="footer">
+        Seat confirmation is done manually by SM ESPORTS.
+    </div>
+
+</div>
+
+<script>
+
+const form = document.getElementById("registrationForm");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", async function(event){
+
+    event.preventDefault();
+
+    message.className = "";
+    message.innerText = "Submitting registration...";
+
+    const name = document.getElementById("name").value.trim();
+    const uid = document.getElementById("uid").value.trim();
+
+    try {
+
+        const response = await fetch("/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name,
+                uid: uid
+            })
+        });
+
+        const result = await response.json();
+
+        if(result.success){
+
+            message.className = "success";
+            message.innerText = result.message;
+            form.reset();
+
+        } else {
+
+            message.className = "error";
+            message.innerText = result.message;
+
+        }
+
+    } catch(error) {
+
+        message.className = "error";
+        message.innerText = "Server error. Please try again.";
+
+    }
+
+});
+
+</script>
+
+</body>
+  </html>
